@@ -2,7 +2,7 @@
 ;; --------------------------------------------------------------------------
 ;; Desktop File for Emacs
 ;; --------------------------------------------------------------------------
-;; Created Mon Nov  2 01:58:44 2026
+;; Created Fri Dec  4 00:41:18 2026
 ;; Desktop file format version 208
 ;; Emacs version 31.1
 
@@ -12,9 +12,9 @@
 (setq tags-file-name nil)
 (setq tags-table-list nil)
 (setq search-ring nil)
-(setq regexp-search-ring '(#("qm_semi" 0 7 (isearch-case-fold-search t)) #("fro" 0 3 (isearch-case-fold-search t)) #("caption" 0 7 (isearch-case-fold-search t)) #("title" 0 5 (isearch-case-fold-search t)) #("QM" 0 2 (isearch-case-fold-search nil)) #("& N\\/A \\& N\\/A" 0 14 (isearch-case-fold-search t)) #("benchmark" 0 9 (isearch-case-fold-search t)) #("Reviewer 1" 0 10 (isearch-case-fold-search nil)) #("qm_" 0 3 (isearch-case-fold-search t)) #("Slow" 0 4 (isearch-case-fold-search nil)) #("Jupyer" 0 6 (isearch-case-fold-search nil)) #("sioye" 0 5 (isearch-case-fold-search t)) #("imp" 0 3 (isearch-case-fold-search t)) #("H25s" 0 4 (isearch-case-fold-search nil)) #("Slow con" 0 8 (isearch-case-fold-search nil)) #("experiments" 0 11 (isearch-case-fold-search t))))
-(setq register-alist '((97 . [100 97 119 105 escape 108 105 backspace 36 92 102 backspace 115 102 114 97 99 123 escape 112 escape escape 117 108 105 125 escape 104 112 escape 108 108 105 123 escape 65 125 36 escape 65 32 38 32 78 47 65 32 38 33554464 78 47 65 32 38 32 78 47 65 32 38 32 78 47 65 92 92 escape 106 89 94]) (48 . #("    - [ ] A new benchmark involving only intervals only, intervals + isolated points\n" 0 4 (yank-handler (evil-yank-line-handler nil t) org-stats 66 fontified t) 4 5 (yank-handler (evil-yank-line-handler nil t) org-stats 66 composition (0 1 [8226]) fontified t) 5 6 (yank-handler (evil-yank-line-handler nil t) org-stats 66 fontified t) 6 9 (yank-handler (evil-yank-line-handler nil t) org-stats 66 face (org-checkbox) fontified t) 9 85 (yank-handler (evil-yank-line-handler nil t) org-stats 66 fontified t)))))
-(setq file-name-history '("~/Documents/Projects/writing/QMSeminar/writing/Overleaf/GeneralCaseUnivariate/main.tex" "~/Documents/Projects/writing/QMSeminar/writing/Overleaf/GeneralCaseUnivariate/experiments.tex" "~/Documents/Projects/dev/StrictlyPositiveCert/chat/chat-answers.org" "~/Documents/Projects/dev/WeifengCertificates/src/global_certificate.mpl" "~/Documents/Projects/writing/QMSeminar/writing/Overleaf/GeneralCaseUnivariate/main.tex" "~/Documents/Projects/writing/QMSeminar/writing/Overleaf/GeneralCaseUnivariate/references.bib" "~/Documents/Projects/writing/QMSeminar/writing/Overleaf/GeneralCaseUnivariate/experiments.tex" "~/Documents/Projects/writing/QMSeminar/writing/Overleaf/GeneralCaseUnivariate/archive/experiments_2.tex" "~/Documents/Projects/writing/QMSeminar/writing/Overleaf/GeneralCaseUnivariate/experiments.tex" "~/Documents/Projects/dev/WeifengCertificates/tests/benchmarking.mpl" "~/Documents/Projects/dev/WeifengCertificates/src/WeifengCertificates.mpl" "~/Documents/Projects/dev/WeifengCertificates/src/signature_constructions.mpl" "~/Documents/Projects/dev/WeifengCertificates/src/local_certificate.mpl" "~/Documents/Projects/dev/WeifengCertificates/src/global_certificate.mpl" "~/Documents/Projects/dev/WeifengCertificates/src/find_certificate.mpl" "~/Documents/Projects/dev/WeifengCertificates/src/WeifengCertificates.mpl" "~/Documents/Projects/dev/StrictlyPositiveCert/src/utilities.mpl" "~/Documents/Projects/dev/StrictlyPositiveCert/src/StrictlyPositiveCert.mpl" "~/Documents/Projects/dev/StrictlyPositiveCert/src/spCertificates.mpl" "~/Documents/Projects/dev/StrictlyPositiveCert/src/signature_constructions.mpl" "~/Documents/Projects/dev/StrictlyPositiveCert/src/lower_bound_poly.mpl" "~/Documents/Projects/dev/StrictlyPositiveCert/src/eps_computation.mpl" "~/Documents/Projects/dev/StrictlyPositiveCert/src/bound_poly.mpl" "~/Documents/Projects/dev/StrictlyPositiveCert/src/averkov_constructions.mpl"))
+(setq regexp-search-ring '(#("TODO" 0 4 (isearch-case-fold-search nil)) #("report" 0 6 (isearch-case-fold-search t)) #("org.*agenda" 0 11 (isearch-case-fold-search t)) #("org.*age" 0 8 (isearch-case-fold-search t)) #("postdoct" 0 8 (isearch-case-fold-search t)) #("\\*.* TODO " 0 10 (isearch-case-fold-search nil)) #("\\*.* TODO" 0 9 (isearch-case-fold-search nil)) #("qm_semi" 0 7 (isearch-case-fold-search t)) #("fro" 0 3 (isearch-case-fold-search t)) #("caption" 0 7 (isearch-case-fold-search t)) #("title" 0 5 (isearch-case-fold-search t)) #("QM" 0 2 (isearch-case-fold-search nil)) #("& N\\/A \\& N\\/A" 0 14 (isearch-case-fold-search t)) #("benchmark" 0 9 (isearch-case-fold-search t)) #("Reviewer 1" 0 10 (isearch-case-fold-search nil)) #("qm_" 0 3 (isearch-case-fold-search t))))
+(setq register-alist '((97 . [100 97 119 105 escape 108 105 backspace 36 92 102 backspace 115 102 114 97 99 123 escape 112 escape escape 117 108 105 125 escape 104 112 escape 108 108 105 123 escape 65 125 36 escape 65 32 38 32 78 47 65 32 38 33554464 78 47 65 32 38 32 78 47 65 32 38 32 78 47 65 92 92 escape 106 89 94]) (48 . #("- The first two can pass\n" 0 1 (yank-handler (evil-yank-line-handler nil t) composition (1 1 [8226]) fontified t) 1 24 (yank-handler (evil-yank-line-handler nil t) fontified t) 24 25 (yank-handler (evil-yank-line-handler nil t) fontified t)))))
+(setq file-name-history '("~/Documents/Projects/writing/QMSeminar/writing/Overleaf/GeneralCaseUnivariate/experiments.tex" "~/Documents/Projects/writing/QMSeminar/writing/Overleaf/GeneralCaseUnivariate/main.tex" "~/Documents/Projects/writing/QMSeminar/writing/Overleaf/GeneralCaseUnivariate/experiments.tex" "~/Documents/Projects/dev/StrictlyPositiveCert/chat/chat-answers.org" "~/Documents/Projects/dev/WeifengCertificates/src/global_certificate.mpl" "~/Documents/Projects/writing/QMSeminar/writing/Overleaf/GeneralCaseUnivariate/main.tex" "~/Documents/Projects/writing/QMSeminar/writing/Overleaf/GeneralCaseUnivariate/references.bib" "~/Documents/Projects/writing/QMSeminar/writing/Overleaf/GeneralCaseUnivariate/experiments.tex" "~/Documents/Projects/writing/QMSeminar/writing/Overleaf/GeneralCaseUnivariate/archive/experiments_2.tex" "~/Documents/Projects/writing/QMSeminar/writing/Overleaf/GeneralCaseUnivariate/experiments.tex" "~/Documents/Projects/dev/WeifengCertificates/tests/benchmarking.mpl" "~/Documents/Projects/dev/WeifengCertificates/src/WeifengCertificates.mpl" "~/Documents/Projects/dev/WeifengCertificates/src/signature_constructions.mpl" "~/Documents/Projects/dev/WeifengCertificates/src/local_certificate.mpl" "~/Documents/Projects/dev/WeifengCertificates/src/global_certificate.mpl" "~/Documents/Projects/dev/WeifengCertificates/src/find_certificate.mpl" "~/Documents/Projects/dev/WeifengCertificates/src/WeifengCertificates.mpl" "~/Documents/Projects/dev/StrictlyPositiveCert/src/utilities.mpl" "~/Documents/Projects/dev/StrictlyPositiveCert/src/StrictlyPositiveCert.mpl" "~/Documents/Projects/dev/StrictlyPositiveCert/src/spCertificates.mpl" "~/Documents/Projects/dev/StrictlyPositiveCert/src/signature_constructions.mpl" "~/Documents/Projects/dev/StrictlyPositiveCert/src/lower_bound_poly.mpl" "~/Documents/Projects/dev/StrictlyPositiveCert/src/eps_computation.mpl" "~/Documents/Projects/dev/StrictlyPositiveCert/src/bound_poly.mpl" "~/Documents/Projects/dev/StrictlyPositiveCert/src/averkov_constructions.mpl"))
 
 ;; Buffer section -- buffers listed in same order as in buffer list:
 (desktop-create-buffer 208
@@ -22,24 +22,24 @@
   "20231115200616-qm_seminar.org"
   'org-mode
   '(font-lock-mode text-scale-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  14102
-  '(13964 nil)
+  122114
+  '(120925 nil)
   nil
   nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27368 20676 47571 0) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines))
-  '((mark-ring (30912 13724 13724 547 547 547 547 547 547 547 547 547 547 547 513 513))))
+  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27410 28317 346264 0) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring (120925 92220 92220 89442 89442 88453 88453 70008 70008 69563 69563 61042 61042 44321 44321 1155))))
 
 (desktop-create-buffer 208
   "/Users/typesarespaces/Documents/Projects/writing/QMSeminar/writing/Overleaf/GeneralCaseUnivariate/experiments.tex"
   "experiments.tex"
   'LaTeX-mode
   '(eldoc-mode lsp-modeline-workspace-status-mode lsp-managed-mode flymake-mode lsp-diagnostics-mode lsp-modeline-diagnostics-mode lsp-modeline-code-actions-mode lsp-completion-mode font-lock-mode visual-line-mode olivetti-mode outline-minor-mode lsp-headerline-breadcrumb-mode lsp-ui-doc-mode lsp-ui-sideline-mode lsp-ui-mode lsp-mode reftex-mode display-fill-column-indicator-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  10464
-  '(10464 nil)
+  12689
+  '(9421 nil)
   nil
   nil
-  '((indent-tabs-mode) (buffer-display-time 27368 16833 864033 0) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
-  '((mark-ring (10464 10557 10667 10558 10086 9967 9967 9977 9471 9471 8263 8263 6726 6726 4071 4071))))
+  '((indent-tabs-mode) (buffer-display-time 27410 28296 890220 0) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
+  '((mark-ring (9421 9421 9421 9421 9421 9421 9421 8588 7835 8171 8171 8164 7835 7835 9281 9281))))
 
 (desktop-create-buffer 208
   "/Users/typesarespaces/Documents/Projects/writing/QMSeminar/writing/Overleaf/GeneralCaseUnivariate/main.tex"
@@ -50,8 +50,8 @@
   '(4762 nil)
   nil
   nil
-  '((indent-tabs-mode) (buffer-display-time 27368 14901 328410 188000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
-  '((mark-ring (4762 4762 4773 4773 2633 2633 2633 1 1 1 7501 7501 929 929 929))))
+  '((indent-tabs-mode) (buffer-display-time 27409 1228 309803 252000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
+  '((mark-ring (4762 4762 4773 4773 2633 2633 2633 1 1 1 7501 7501 720 720 720))))
 
 (desktop-create-buffer 208
   "/Users/typesarespaces/Documents/Projects/writing/QMSeminar/writing/Overleaf/GeneralCaseUnivariate/certificates_local_case.tex"
@@ -62,7 +62,7 @@
   '(21220 nil)
   nil
   nil
-  '((indent-tabs-mode) (buffer-display-time 27368 13968 286485 188000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
+  '((indent-tabs-mode) (buffer-display-time 27409 296 367372 252000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
   '((mark-ring (21221 21294 21294 21294 19830 19830 19830 19830 21146 21146 21146 19830 3446 3444))))
 
 (desktop-create-buffer 208
@@ -74,7 +74,7 @@
   '(10249 nil)
   nil
   nil
-  '((indent-tabs-mode) (buffer-display-time 27368 6443 237577 188000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
+  '((indent-tabs-mode) (buffer-display-time 27408 58308 84743 252000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
   '((mark-ring (10249 1 1))))
 
 (desktop-create-buffer 208
@@ -86,7 +86,7 @@
   '(7766 nil)
   nil
   nil
-  '((indent-tabs-mode) (buffer-display-time 27368 6443 355452 188000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
+  '((indent-tabs-mode) (buffer-display-time 27408 58308 841238 252000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
   '((mark-ring (7766 7766 6777 7854 7854 7854 6777 7854 7854 7854 1))))
 
 (desktop-create-buffer 208
@@ -98,7 +98,7 @@
   '(40253 nil)
   nil
   nil
-  '((indent-tabs-mode) (buffer-display-time 27368 6443 484408 188000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
+  '((indent-tabs-mode) (buffer-display-time 27408 58309 571616 252000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
   '((mark-ring (40253 40253 40257 31540 31540 31540 31544 17404 17404 17404 17408 13237 13237 13237 13241 8103))))
 
 (desktop-create-buffer 208
@@ -110,7 +110,7 @@
   '(33123 nil)
   nil
   nil
-  '((indent-tabs-mode) (buffer-display-time 27368 6443 610669 188000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
+  '((indent-tabs-mode) (buffer-display-time 27408 58310 277278 252000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
   '((mark-ring (33123 33123 33127 30837 30837 30837 30841 26021 26021 26021 26025 16921 16921 16921 16925 30858))))
 
 (desktop-create-buffer 208
@@ -122,7 +122,7 @@
   '(8175 nil)
   nil
   nil
-  '((indent-tabs-mode) (buffer-display-time 27368 6443 732830 188000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
+  '((indent-tabs-mode) (buffer-display-time 27408 58311 25902 252000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
   '((mark-ring (8175 8175 8179 1919 1919 1923 1919 1919 1919 1923 7768 7768 7781 1474 1474 1487))))
 
 (desktop-create-buffer 208
@@ -134,7 +134,7 @@
   '(14479 nil)
   nil
   nil
-  '((indent-tabs-mode) (buffer-display-time 27368 6443 866893 188000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
+  '((indent-tabs-mode) (buffer-display-time 27408 58311 849805 252000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
   '((mark-ring (14479 14479 14483 10483 10483 10483 10487 8625 8625 8625 8629 6853 6853 6853 6857 10502))))
 
 (desktop-create-buffer 208
@@ -146,7 +146,7 @@
   '(782 nil)
   nil
   nil
-  '((indent-tabs-mode) (buffer-display-time 27368 6443 985478 188000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
+  '((indent-tabs-mode) (buffer-display-time 27408 58312 703959 252000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
   '((mark-ring (782 782 31 31 31 31 31 31 31 31 31 31 31 31 1))))
 
 (desktop-create-buffer 208
@@ -158,7 +158,7 @@
   '(6965 nil)
   nil
   nil
-  '((indent-tabs-mode) (buffer-display-time 27368 6444 106301 188000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
+  '((indent-tabs-mode) (buffer-display-time 27408 58313 451564 252000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
   '((mark-ring (6647 1630 176 176 6644 6644 1630 1630 1630 1630 1628 1627 1 1))))
 
 (desktop-create-buffer 208
@@ -170,7 +170,7 @@
   '(12768 nil)
   nil
   nil
-  '((indent-tabs-mode) (buffer-display-time 27368 6444 222614 188000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
+  '((indent-tabs-mode) (buffer-display-time 27408 58314 272559 252000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
   '((mark-ring (10500 3886 14359 14359 14359 14359 14359 1 1 13003 13003 12922 12922 14156 14156 25))))
 
 (desktop-create-buffer 208
@@ -182,8 +182,8 @@
   '(6660 nil)
   nil
   nil
-  '((indent-tabs-mode) (buffer-display-time 27368 6444 338580 188000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
-  '((mark-ring (7384 7384 7393 7393 7391 7391 7392 12 72 72 6967 6967 1))))
+  '((indent-tabs-mode) (buffer-display-time 27408 58316 241549 252000) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
+  '((mark-ring (7351 7351 7351 7351 7351 7351 7351 12 72 72 6967 6967 1))))
 
 (desktop-create-buffer 208
   "/Users/typesarespaces/Documents/Projects/writing/QMSeminar/writing/Overleaf/GeneralCaseUnivariate/archive/abstract_2.tex"
@@ -194,7 +194,7 @@
   '(2580 nil)
   nil
   nil
-  '((indent-tabs-mode) (buffer-display-time 27368 6444 470723 188000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
+  '((indent-tabs-mode) (buffer-display-time 27408 58320 446555 252000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
   '((mark-ring (2580 20 2670 20 1 1 1 1))))
 
 (desktop-create-buffer 208
@@ -206,7 +206,7 @@
   '(8 nil)
   nil
   nil
-  '((indent-tabs-mode) (buffer-display-time 27368 6444 615877 188000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
+  '((indent-tabs-mode) (buffer-display-time 27408 58327 683401 252000) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
   '((mark-ring (1054 1054 18 1))))
 
 (desktop-create-buffer 208
@@ -218,7 +218,7 @@
   '(nil nil)
   nil
   nil
-  '((indent-tabs-mode) (buffer-display-time 27368 6444 952753 188000) (buffer-file-coding-system . undecided-unix) (truncate-lines) (TeX-master . "main.tex"))
+  '((indent-tabs-mode) (buffer-display-time 27408 58355 795986 252000) (buffer-file-coding-system . undecided-unix) (truncate-lines) (TeX-master . "main.tex"))
   '((mark-ring nil)))
 
 (desktop-create-buffer 208
@@ -230,7 +230,7 @@
   '(nil nil)
   nil
   nil
-  '((indent-tabs-mode) (buffer-display-time 27368 6444 955321 188000) (buffer-file-coding-system . undecided-unix) (truncate-lines) (TeX-master . "main.tex"))
+  '((indent-tabs-mode) (buffer-display-time 27408 58356 101837 252000) (buffer-file-coding-system . undecided-unix) (truncate-lines) (TeX-master . "main.tex"))
   '((mark-ring nil)))
 
 (desktop-create-buffer 208
@@ -238,11 +238,11 @@
   "20260423173343-main_agenda.org"
   'org-mode
   '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  142
+  198
   '(nil nil)
   nil
   nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27368 16597 469153 0) (buffer-file-coding-system . undecided-unix) (truncate-lines))
+  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27410 28295 601073 0) (buffer-file-coding-system . undecided-unix) (truncate-lines))
   '((mark-ring nil)))
 
 (desktop-create-buffer 208
@@ -254,7 +254,7 @@
   '(nil nil)
   nil
   nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27368 16597 585674 0) (buffer-file-coding-system . undecided-unix) (truncate-lines))
+  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27410 28295 700951 0) (buffer-file-coding-system . undecided-unix) (truncate-lines))
   '((mark-ring nil)))
 
 (desktop-create-buffer 208
@@ -262,11 +262,11 @@
   "20260626124850-pavithra_prabhakar_postdoc_discussion.org"
   'org-mode
   '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  1
+  495
   '(nil nil)
   nil
   nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27368 16597 739442 0) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
+  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27410 28295 837998 0) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
   '((mark-ring nil)))
 
 (desktop-create-buffer 208
@@ -274,11 +274,23 @@
   "20260819135302-postdoc_tasks.org"
   'org-mode
   '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  91
+  1417
   '(nil nil)
   nil
   nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27368 8138 923162 188000) (buffer-file-coding-system . undecided-unix) (truncate-lines))
+  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27410 28295 948274 0) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
+  '((mark-ring nil)))
+
+(desktop-create-buffer 208
+  "/Users/typesarespaces/Documents/Org-Files/20261116084413-postdoc_paper_reviews.org"
+  "20261116084413-postdoc_paper_reviews.org"
+  'org-mode
+  '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
+  14
+  '(nil nil)
+  nil
+  nil
+  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27410 28296 42641 0) (buffer-file-coding-system . undecided-unix) (truncate-lines))
   '((mark-ring nil)))
 
 (desktop-create-buffer 208
@@ -286,11 +298,11 @@
   "20260721081408-quantum_research.org"
   'org-mode
   '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  5738
+  136
   '(nil nil)
   nil
   nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27368 16597 961249 0) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
+  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27410 28296 146731 0) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
   '((mark-ring nil)))
 
 (desktop-create-buffer 208
@@ -298,11 +310,11 @@
   "20260930165052-uwaterloo_seminar.org"
   'org-mode
   '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  657
+  912
   '(nil nil)
   nil
   nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27368 16598 71145 0) (buffer-file-coding-system . undecided-unix) (truncate-lines))
+  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27410 28296 252212 0) (buffer-file-coding-system . undecided-unix) (truncate-lines))
   '((mark-ring nil)))
 
 (desktop-create-buffer 208
@@ -310,11 +322,11 @@
   "20261008091120-quantumspeedup_project.org"
   'org-mode
   '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  1014
+  168
   '(nil nil)
   nil
   nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27368 16598 173837 0) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
+  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27410 28296 343661 0) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
   '((mark-ring nil)))
 
 (desktop-create-buffer 208
@@ -326,7 +338,7 @@
   '(nil nil)
   nil
   nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27368 16598 280571 0) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
+  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27410 28296 475528 0) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
   '((mark-ring nil)))
 
 (desktop-create-buffer 208
@@ -338,7 +350,7 @@
   '(nil nil)
   nil
   nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27368 16598 379883 0) (buffer-file-coding-system . undecided-unix) (truncate-lines))
+  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27410 28296 577748 0) (buffer-file-coding-system . undecided-unix) (truncate-lines))
   '((mark-ring nil)))
 
 (desktop-create-buffer 208
@@ -350,7 +362,7 @@
   '(nil nil)
   nil
   nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27368 16598 478878 0) (buffer-file-coding-system . undecided-unix) (truncate-lines))
+  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27410 28296 699803 0) (buffer-file-coding-system . undecided-unix) (truncate-lines))
   '((mark-ring nil)))
 
 (desktop-create-buffer 208
@@ -362,19 +374,7 @@
   '(nil nil)
   nil
   nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27368 16598 577683 0) (buffer-file-coding-system . undecided-unix) (truncate-lines))
-  '((mark-ring nil)))
-
-(desktop-create-buffer 208
-  "/Users/typesarespaces/Documents/Org-Files/20261023184453-learning_automata_switch_linear_systems.org"
-  "20261023184453-learning_automata_switch_linear_systems.org"
-  'org-mode
-  '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode)
-  1
-  '(nil nil)
-  nil
-  nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27368 8144 90808 188000) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
+  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27410 28296 790811 0) (buffer-file-coding-system . undecided-unix) (truncate-lines))
   '((mark-ring nil)))
 
 (desktop-create-buffer 208
@@ -382,10 +382,10 @@
   "20260724112641-todolater.org"
   'org-mode
   '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  1
+  222
   '(nil nil)
   nil
   nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27368 16598 812101 0) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
+  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27410 28296 884929 0) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
   '((mark-ring nil)))
 
