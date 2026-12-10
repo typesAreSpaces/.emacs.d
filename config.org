@@ -1449,170 +1449,171 @@ To execute or export code in =org-mode= code blocks, you'll need to set up =org-
 This section contains the basic configuration for =org-mode= plus the configuration for Org agendas and capture templates.  There's a lot to unpack in here so I'd recommend watching the videos for [[https://youtu.be/VcgjTEa0kU4][Part 5]] and [[https://youtu.be/PNE-mgkZ6HM][Part 6]] for a full explanation.
 
 #+begin_src emacs-lisp
-  (defun my/org-breadcrumbs ()
-    "Show the Org heading hierarchy at point in the window header."
-    (save-excursion
-      (save-restriction
-        (widen)
-        (let ((path (unless (org-before-first-heading-p)
-                      (org-get-outline-path t))))
-          (if path
-              (concat " " (org-format-outline-path
-                           path (max 1 (1- (window-body-width))) nil " › "))
-            " ")))))
+    (defun my/org-breadcrumbs ()
+      "Show the Org heading hierarchy at point in the window header."
+      (save-excursion
+        (save-restriction
+          (widen)
+          (let ((path (unless (org-before-first-heading-p)
+                        (org-get-outline-path t))))
+            (if path
+                (concat " " (org-format-outline-path
+                             path (max 1 (1- (window-body-width))) nil " › "))
+              " ")))))
 
-  (defun my/org-mode-setup ()
-    (org-indent-mode)
-    (variable-pitch-mode 1)
-    (visual-line-mode 1)
-    (setq-local header-line-format '((:eval (my/org-breadcrumbs)))))
+    (defun my/org-mode-setup ()
+      (org-indent-mode)
+      (variable-pitch-mode 1)
+      (visual-line-mode 1)
+      (setq-local header-line-format '((:eval (my/org-breadcrumbs)))))
 
-  (defun my/org-store-link-with-tilde ()
-    "Store a file link using ~ instead of /home/username."
-    (interactive)
-    (let ((default-directory (substitute-in-file-name "$HOME/")))
-      (call-interactively 'org-store-link)))
-
-  (defun my/org-uncheck-all ()
-    "Uncheck all Org-mode checkboxes in the current buffer."
-    (interactive)
-    (save-excursion
-      (goto-char (point-min))
-      (while (re-search-forward "\\[X\\]" nil t)
-        (replace-match "[ ]"))))
-
-  (use-package org
-    :commands (org-capture org-agenda)
-    :hook (org-mode . my/org-mode-setup)
-    :config
-    (setq org-file-apps
-          '((auto-mode . emacs)
-            (directory . emacs)
-            ("\\.mm\\'" . default)
-            ("\\.x?html?\\'" . default)
-            ("\\.pdf\\'" . "open -a sioyek %s")
-            ("\\.nb?\\'" . "open -a Mathematica %s")))
-
-    (setq org-ellipsis "⇓")
-    (setq org-hierarchical-todo-statistics nil)
-
-    (setq
-     org-agenda-files
-     (mapcar
-      #'(lambda (x) (concat "~/Documents/Org-Files/" x))
-      '(
-        "20260423173343-main_agenda.org"
-        "20260423174506-current_work.org"
-        "20260626124850-pavithra_prabhakar_postdoc_discussion.org"
-        "20260819135302-postdoc_tasks.org"
-        "20261116084413-postdoc_paper_reviews.org"
-        "20260721081408-quantum_research.org"
-        "20260930165052-uwaterloo_seminar.org"
-        "20261008091120-quantumspeedup_project.org"
-        "20231115200616-qm_seminar.org"
-        "20260423174626-algebraic_combinatorics_seminar.org"
-        "20260428165951-saturated_quadratic_module.org"
-        "20260428165645-monogenic_quadratic_module_certificates.org"
-        "20260511204944-general_case_univariate_quadratic_modules.org"
-        "20261023184453-learning_automata_switch_linear_systems.org"
-        "20260724112641-todolater.org"
-        )))
-
-    (defun org-archive-file ()
-      "Move the current Org file to the archive directory."
+    (defun my/org-store-link-with-tilde ()
+      "Store a file link using ~ instead of /home/username."
       (interactive)
-      (let* ((archive-dir (expand-file-name "~/Documents/Org-Files/archive/"))
-             (file (buffer-file-name)))
-        (unless file
-    	(user-error "Current buffer is not visiting a file"))
-        (make-directory archive-dir t)
-        (rename-visited-file
-         (expand-file-name (file-name-nondirectory file) archive-dir))))
+      (let ((default-directory (substitute-in-file-name "$HOME/")))
+        (call-interactively 'org-store-link)))
 
-    (setq org-agenda-start-with-log-mode t)
-    (setq org-agenda-window-setup 'current-window)
-    (setq org-indirect-buffer-display 'current-window)
-    (setq org-log-done 'time)
-    (setq org-log-into-drawer t)
+    (defun my/org-uncheck-all ()
+      "Uncheck all Org-mode checkboxes in the current buffer."
+      (interactive)
+      (save-excursion
+        (goto-char (point-min))
+        (while (re-search-forward "\\[X\\]" nil t)
+          (replace-match "[ ]"))))
 
-    (require 'org-habit)
-    (require 'org-protocol)
-    (add-to-list 'org-modules 'org-habit)
-    (setq org-habit-graph-column 60)
+    (use-package org
+      :commands (org-capture org-agenda)
+      :hook (org-mode . my/org-mode-setup)
+      :config
+      (setq org-file-apps
+            '((auto-mode . emacs)
+              (directory . emacs)
+              ("\\.mm\\'" . default)
+              ("\\.x?html?\\'" . default)
+              ("\\.pdf\\'" . "open -a sioyek %s")
+              ("\\.nb?\\'" . "open -a Mathematica %s")))
 
-    (setq org-todo-keywords
-          '((sequence "EXTERNAL" "|")
-            (sequence "GOAL" "|" "OK" "IDEA" "OBSERVATION")
-            (sequence "TODO" "|" "MOVED" "DONE(c)" "CANC(k@)")
-            (sequence "EMAIL" "|")))
+      (setq org-ellipsis "⇓")
+      (setq org-hierarchical-todo-statistics nil)
 
-    ;; Save Org buffers after refiling!
-    (advice-add 'org-refile :after 'org-save-all-org-buffers)
+      (setq
+       org-agenda-files
+       (mapcar
+        #'(lambda (x) (concat "~/Documents/Org-Files/" x))
+        '(
+          "20260423173343-main_agenda.org"
+          "20260423174506-current_work.org"
+          "20231115200616-qm_seminar.org"
+          "20260423174626-algebraic_combinatorics_seminar.org"
+          "20260428165951-saturated_quadratic_module.org"
+          "20260428165645-monogenic_quadratic_module_certificates.org"
+          "20260511204944-general_case_univariate_quadratic_modules.org"
+          "20260626124850-pavithra_prabhakar_postdoc_discussion.org"
+          "20260819135302-postdoc_tasks.org"
+  	      "20261208123210-rajesh_mentorship.org"
+          "20261116084413-postdoc_paper_reviews.org"
+          "20260721081408-quantum_research.org"
+          "20260930165052-uwaterloo_seminar.org"
+          "20261008091120-quantumspeedup_project.org"
+          "20261023184453-learning_automata_switch_linear_systems.org"
+          "20260724112641-todolater.org"
+          )))
 
-    ;; Use find-file instead of file-find-other-window
-    (setf (cdr (assoc 'file org-link-frame-setup)) 'find-file)
+      (defun org-archive-file ()
+        "Move the current Org file to the archive directory."
+        (interactive)
+        (let* ((archive-dir (expand-file-name "~/Documents/Org-Files/archive/"))
+               (file (buffer-file-name)))
+          (unless file
+      	(user-error "Current buffer is not visiting a file"))
+          (make-directory archive-dir t)
+          (rename-visited-file
+           (expand-file-name (file-name-nondirectory file) archive-dir))))
 
-    (setq org-tag-alist
-          '((:startgroup)
-            ("seminar" . ?s)
-            (:endgroup)
-            ("review" . ?r)
-            ("interesting" . ?i)
-            ("now" . ?n)))
+      (setq org-agenda-start-with-log-mode t)
+      (setq org-agenda-window-setup 'current-window)
+      (setq org-indirect-buffer-display 'current-window)
+      (setq org-log-done 'time)
+      (setq org-log-into-drawer t)
 
-    (setq org-capture-templates
-          `(
-            ("e" "Email Capture")
-            ;; TODO Update this
-            ;; ("ea" "Main Agenda" entry
-            ;;  (file+olp agenda-mail "EMAIL")
-            ;;  "** TODO Check this email %a"
-            ;;  :immediate-finish t)
-            ))
+      (require 'org-habit)
+      (require 'org-protocol)
+      (add-to-list 'org-modules 'org-habit)
+      (setq org-habit-graph-column 60)
 
-    (define-key org-mode-map (kbd "C-c d")
-                (lambda () (interactive) (org-todo "DONE")))
-    (define-key org-mode-map (kbd "C-c t")
-                (lambda () (interactive) (org-todo "TODO")))
-    (define-key org-mode-map (kbd "C-c k")
-                (lambda () (interactive) (org-todo "CANC")))
-    (define-key org-mode-map (kbd "C-c i")
-                (lambda () (interactive) (org-todo "IDEA")))
-    (define-key org-mode-map (kbd "C-c o")
-                (lambda () (interactive) (org-todo "OK")))
-    (define-key org-mode-map (kbd "C-c C-<return>")
-                'org-insert-heading-respect-content)
-    (define-key org-mode-map (kbd "C-c C-<SPC>")
-                'org-insert-subheading)
-    (define-key org-mode-map (kbd "C-c <return>")
-                'org-meta-return)
-    (define-key org-mode-map (kbd "C-c s")
-                (lambda () (interactive) (org-sort-buffer)))
+      (setq org-todo-keywords
+            '((sequence "EXTERNAL" "|")
+              (sequence "GOAL" "|" "OK" "IDEA" "OBSERVATION")
+              (sequence "TODO" "|" "MOVED" "DONE(c)" "CANC(k@)")
+              (sequence "EMAIL" "|")))
 
-    (my/org-font-setup))
+      ;; Save Org buffers after refiling!
+      (advice-add 'org-refile :after 'org-save-all-org-buffers)
 
-  (my/leader-keys
-    "o" '(:ignore t :which-key "(o)rg")
-    "oa" '(org-agenda nil :which-key "org-(a)genda")
-    "oc" '(org-capture nil :which-key "org-(c)apture")
-    "ou" '(my/org-uncheck-all nil :which-key "(u)nchek boxes")
-    "ot" '(:ignore t :which-key "org-(t)able")
-    "otd" '(org-table-blank-field nil :which-key "(d)elete cell")
-    )
+      ;; Use find-file instead of file-find-other-window
+      (setf (cdr (assoc 'file org-link-frame-setup)) 'find-file)
 
-  (use-package org-mime
-    :ensure t
-    :defer t)
+      (setq org-tag-alist
+            '((:startgroup)
+              ("seminar" . ?s)
+              (:endgroup)
+              ("review" . ?r)
+              ("interesting" . ?i)
+              ("now" . ?n)))
 
-  (defun org-sort-buffer ()
-    "Sort all entries in the current buffer, recursively."
-    (interactive)
-    (mark-whole-buffer)
-    (org-sort-entries nil ?o)
-    (org-map-entries (lambda ()
-                       (condition-case x
-                           (org-sort-entries nil ?o)
-                         (user-error)))))
+      (setq org-capture-templates
+            `(
+              ("e" "Email Capture")
+              ;; TODO Update this
+              ;; ("ea" "Main Agenda" entry
+              ;;  (file+olp agenda-mail "EMAIL")
+              ;;  "** TODO Check this email %a"
+              ;;  :immediate-finish t)
+              ))
+
+      (define-key org-mode-map (kbd "C-c d")
+                  (lambda () (interactive) (org-todo "DONE")))
+      (define-key org-mode-map (kbd "C-c t")
+                  (lambda () (interactive) (org-todo "TODO")))
+      (define-key org-mode-map (kbd "C-c k")
+                  (lambda () (interactive) (org-todo "CANC")))
+      (define-key org-mode-map (kbd "C-c i")
+                  (lambda () (interactive) (org-todo "IDEA")))
+      (define-key org-mode-map (kbd "C-c o")
+                  (lambda () (interactive) (org-todo "OK")))
+      (define-key org-mode-map (kbd "C-c C-<return>")
+                  'org-insert-heading-respect-content)
+      (define-key org-mode-map (kbd "C-c C-<SPC>")
+                  'org-insert-subheading)
+      (define-key org-mode-map (kbd "C-c <return>")
+                  'org-meta-return)
+      (define-key org-mode-map (kbd "C-c s")
+                  (lambda () (interactive) (org-sort-buffer)))
+
+      (my/org-font-setup))
+
+    (my/leader-keys
+      "o" '(:ignore t :which-key "(o)rg")
+      "oa" '(org-agenda nil :which-key "org-(a)genda")
+      "oc" '(org-capture nil :which-key "org-(c)apture")
+      "ou" '(my/org-uncheck-all nil :which-key "(u)nchek boxes")
+      "ot" '(:ignore t :which-key "org-(t)able")
+      "otd" '(org-table-blank-field nil :which-key "(d)elete cell")
+      )
+
+    (use-package org-mime
+      :ensure t
+      :defer t)
+
+    (defun org-sort-buffer ()
+      "Sort all entries in the current buffer, recursively."
+      (interactive)
+      (mark-whole-buffer)
+      (org-sort-entries nil ?o)
+      (org-map-entries (lambda ()
+                         (condition-case x
+                             (org-sort-entries nil ?o)
+                           (user-error)))))
 #+end_src
 *** Evil Org
 #+begin_src emacs-lisp

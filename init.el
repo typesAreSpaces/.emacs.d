@@ -1353,17 +1353,18 @@ Skip it in batch Emacs, in a daemon's hidden frame, or when files are open."
     '(
       "20260423173343-main_agenda.org"
       "20260423174506-current_work.org"
-      "20260626124850-pavithra_prabhakar_postdoc_discussion.org"
-      "20260819135302-postdoc_tasks.org"
-      "20261116084413-postdoc_paper_reviews.org"
-      "20260721081408-quantum_research.org"
-      "20260930165052-uwaterloo_seminar.org"
-      "20261008091120-quantumspeedup_project.org"
       "20231115200616-qm_seminar.org"
       "20260423174626-algebraic_combinatorics_seminar.org"
       "20260428165951-saturated_quadratic_module.org"
       "20260428165645-monogenic_quadratic_module_certificates.org"
       "20260511204944-general_case_univariate_quadratic_modules.org"
+      "20260626124850-pavithra_prabhakar_postdoc_discussion.org"
+      "20260819135302-postdoc_tasks.org"
+	      "20261208123210-rajesh_mentorship.org"
+      "20261116084413-postdoc_paper_reviews.org"
+      "20260721081408-quantum_research.org"
+      "20260930165052-uwaterloo_seminar.org"
+      "20261008091120-quantumspeedup_project.org"
       "20261023184453-learning_automata_switch_linear_systems.org"
       "20260724112641-todolater.org"
       )))
@@ -1560,6 +1561,10 @@ Skip it in batch Emacs, in a daemon's hidden frame, or when files are open."
   (olivetti-body-width 85))
 
 (custom-set-faces
+ ;; custom-set-faces was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
  '(olivetti-fringe ((t :background "#242424"))))
 
 ;; (custom-set-faces
@@ -2731,3 +2736,9 @@ is on a zotero link so `org-open-at-point' stops there."
   "zi" '(org-zotxt-insert-reference-link :which-key "(i)nsert zotero entry")
   "zo" '(org-zotxt-open-attachment :which-key "(o)pen zotero entry")
   "zr" '(zotero-export-bibtex-at-point :which-key "get bibtex (r)eference to clipboard"))
+(custom-set-variables
+ ;; custom-set-variables was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ '(package-vc-selected-packages '((codex :url "https://github.com/benthamite/codex"))))
