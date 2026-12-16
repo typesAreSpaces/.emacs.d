@@ -124,7 +124,7 @@ You can also use =M-x auto-package-update-now= to update right now!
     (defvar my/last-session-file
       (expand-file-name "var/last-session" user-emacs-directory)
       "File recording the last loaded workflow, restored at startup.")
-    (defvar my/session-autosave nil
+    (defvar my/session-autosave t
       "Non-nil to save the loaded workflow automatically.
   Saves then happen when idle, when the last frame closes, and on exit.")
     (defvar my/session-autosave-interval 300
@@ -914,7 +914,7 @@ This configuration uses [[https://evil.readthedocs.io/en/latest/index.html][evil
       "td" '(tab-duplicate-next :which-key "tab (d)uplicate")
       "tn" '(my-tab-new-rightmost :which-key "(n)ew tab")
       "tl" '(my-tab-new-left :which-key "new tab (l)eft")
-      "tr" '(my-tab-new-right :which-key "new tab (r)ight")
+      "tN" '(my-tab-new-right :which-key "new tab (r)ight")
       "tc" '(tab-close :which-key "(c)lose tab")
       "tR" '(tab-rename :which-key "(R)ename tab")
       "g" '(magit-status :which-key "Ma(g)it status")

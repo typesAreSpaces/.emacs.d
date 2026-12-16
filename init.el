@@ -102,7 +102,7 @@
   (defvar my/last-session-file
     (expand-file-name "var/last-session" user-emacs-directory)
     "File recording the last loaded workflow, restored at startup.")
-  (defvar my/session-autosave nil
+  (defvar my/session-autosave t
     "Non-nil to save the loaded workflow automatically.
 Saves then happen when idle, when the last frame closes, and on exit.")
   (defvar my/session-autosave-interval 300
@@ -828,7 +828,7 @@ Skip it in batch Emacs, in a daemon's hidden frame, or when files are open."
     "td" '(tab-duplicate-next :which-key "tab (d)uplicate")
     "tn" '(my-tab-new-rightmost :which-key "(n)ew tab")
     "tl" '(my-tab-new-left :which-key "new tab (l)eft")
-    "tr" '(my-tab-new-right :which-key "new tab (r)ight")
+    "tN" '(my-tab-new-right :which-key "new tab (r)ight")
     "tc" '(tab-close :which-key "(c)lose tab")
     "tR" '(tab-rename :which-key "(R)ename tab")
     "g" '(magit-status :which-key "Ma(g)it status")
@@ -1561,10 +1561,6 @@ Skip it in batch Emacs, in a daemon's hidden frame, or when files are open."
   (olivetti-body-width 85))
 
 (custom-set-faces
- ;; custom-set-faces was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
  '(olivetti-fringe ((t :background "#242424"))))
 
 ;; (custom-set-faces
@@ -2736,9 +2732,3 @@ is on a zotero link so `org-open-at-point' stops there."
   "zi" '(org-zotxt-insert-reference-link :which-key "(i)nsert zotero entry")
   "zo" '(org-zotxt-open-attachment :which-key "(o)pen zotero entry")
   "zr" '(zotero-export-bibtex-at-point :which-key "get bibtex (r)eference to clipboard"))
-(custom-set-variables
- ;; custom-set-variables was added by Custom.
- ;; If you edit it by hand, you could mess it up, so be careful.
- ;; Your init file should contain only one such instance.
- ;; If there is more than one, they won't work right.
- '(package-vc-selected-packages '((codex :url "https://github.com/benthamite/codex"))))
