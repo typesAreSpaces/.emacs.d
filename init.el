@@ -93,8 +93,7 @@
   (defvar workflow-dir "~/.config/jose-emacs/workflows/")
   (setq desktop-save-frames nil
         desktop-restore-frames nil)
-  ;; Keep the dashboard across workflow switches: it is the buffer for new
-  ;; tabs, and perspective.el refuses to kill the last buffer of a perspective.
+  ;; Keep the dashboard across workflow switches: it is the buffer for new tabs.
   (add-to-list 'desktop-clear-preserve-buffers "\\*dashboard\\*")
   ;; Native compilation stalls if its log buffer dies while jobs are running.
   (add-to-list 'desktop-clear-preserve-buffers "\\*Async-native-compile-log\\*")
@@ -286,16 +285,6 @@ Desktop locks owned by other Emacs processes are never removed."
                            (buffer-modified-p buffer)))
                     (my/workflow-buffers))
       (user-error "Save modified workflow buffers before switching"))
-    ;; Every perspective needs a preserved buffer: otherwise its last file
-    ;; refuses to close, even when another perspective contains the dashboard.
-    (when (bound-and-true-p persp-mode)
-      (let ((current (persp-current-name))
-            (dashboard (get-buffer-create "*dashboard*")))
-        (unwind-protect
-            (dolist (name (persp-names))
-              (persp-switch name 'norecord)
-              (persp-add-buffer dashboard))
-          (persp-switch current 'norecord))))
     (let ((buffers (my/workflow-buffers)))
       (unwind-protect
           (progn
@@ -533,7 +522,9 @@ Skip it in batch Emacs, in a daemon's hidden frame, or when files are open."
     (add-hook 'emacs-startup-hook #'my/restore-last-session 90))
   (when my/session-autosave
     (add-hook 'kill-emacs-hook #'my/autosave-session)
-    (add-hook 'delete-frame-functions #'my/autosave-session-from-last-frame)
+    ;; Run before other `delete-frame-functions', so that cleanup which kills
+    ;; the frame's buffers cannot make the save record only the survivors.
+    (add-hook 'delete-frame-functions #'my/autosave-session-from-last-frame -50)
     (when my/session-autosave-interval
       (run-with-idle-timer my/session-autosave-interval t
                            #'my/autosave-session))))
@@ -957,9 +948,6 @@ Skip it in batch Emacs, in a daemon's hidden frame, or when files are open."
 
 (define-key evil-visual-state-map (kbd "C-c w") 'wrap-region-fixed)
 
-(use-package command-log-mode
-  :commands command-log-mode)
-
 (use-package doom-themes
   :init (load-theme 'doom-gruvbox t))
 
@@ -988,7 +976,7 @@ Skip it in batch Emacs, in a daemon's hidden frame, or when files are open."
     ;; workspace and tooling context, ending with the major mode.
     (doom-modeline-def-modeline 'main
       '(bar modals buffer-info matches selection-info)
-      '(buffer-position word-count misc-info session-name persp-name
+      '(buffer-position word-count misc-info session-name
 			vcs check lsp major-mode))
     (doom-modeline-mode 1)
     (setq mode-line-right-align-edge 'right-fringe)
@@ -1007,9 +995,6 @@ Skip it in batch Emacs, in a daemon's hidden frame, or when files are open."
   (which-key-mode)
   (setq which-key-idle-delay 1)
   (setq which-key-idle-secondary-delay 0.05))
-
-(use-package flx
-  :defer t)
 
 (when (not (version< emacs-version "27.1"))
   (use-package marginalia
@@ -1081,10 +1066,11 @@ Skip it in batch Emacs, in a daemon's hidden frame, or when files are open."
 
 (when (not (version< emacs-version "26.3"))
   (use-package consult
-    :after (vertico perspective)
+    :after vertico
     ;; Replace bindings. Lazily loaded due by `use-package'.
     :bind (;; C-x bindings (ctl-x-map)
            ("C-x M-:" . consult-complex-command)     ;; orig. repeat-complex-command
+           ("C-x C-b" . consult-buffer)              ;; orig. list-buffers
            ("C-x 4 b" . consult-buffer-other-window) ;; orig. switch-to-buffer-other-window
            ("C-x 5 b" . consult-buffer-other-frame)  ;; orig. switch-to-buffer-other-frame
            ("C-x r b" . consult-bookmark)            ;; orig. bookmark-jump
@@ -1152,10 +1138,6 @@ Skip it in batch Emacs, in a daemon's hidden frame, or when files are open."
     ;; Configure other variables and modes in the :config section,
     ;; after lazily loading the package.
     :config
-    ;; Use Perspective's filtered buffers instead of the global buffer list.
-    (setq consult-buffer-sources
-          (delq 'consult--source-buffer consult-buffer-sources))
-    (add-to-list 'consult-buffer-sources persp-consult-source)
     (setq extra-buffer-sources
           '(:name     "Extra"
                       :narrow   ?m
@@ -1284,8 +1266,7 @@ Skip it in batch Emacs, in a daemon's hidden frame, or when files are open."
   (org-babel-do-load-languages
    'org-babel-load-languages
    '((emacs-lisp . t)
-     (python . t)
-     (gnuplot . t)))
+     (python . t)))
 
   (push '("conf-unix" . conf-unix) org-src-lang-modes)
 
@@ -1643,14 +1624,6 @@ Skip it in batch Emacs, in a daemon's hidden frame, or when files are open."
             (setq-local yas-buffer-local-condition
                         '(my/org-yas-condition))))
 
-(use-package perspective
-  :ensure t
-  :bind (("C-x k" . persp-kill-buffer*)
-         ("C-x C-b" . consult-buffer))
-  :custom
-  (persp-mode-prefix-key (kbd "M-p"))
-  :init
-  (persp-mode))
 
 (use-package avy
   :config
@@ -1682,47 +1655,16 @@ Skip it in batch Emacs, in a daemon's hidden frame, or when files are open."
     :custom
     (lsp-ui-doc-position 'bottom)))
 
-(when (fboundp 'module-load)
-  (use-package tree-sitter
-    :commands (treesit-install-language-grammar nf/treesit-install-all-languages)
-    :hook ((latex-mode python-mode rustic-mode) . tree-sitter-hl-mode)
-    :init
-    (setq treesit-language-source-alist
-          '((latex . ("https://github.com/latex-lsp/tree-sitter-latex"))))
-    :config
-    (add-to-list 'tree-sitter-major-mode-language-alist
-                 '(rustic-mode . rust))
-    (add-to-list 'tree-sitter-major-mode-language-alist
-                 '(TeX-mode . latex))
-    (add-to-list 'tree-sitter-major-mode-language-alist
-                 '(LaTeX-mode . latex))
-    (add-to-list 'tree-sitter-major-mode-language-alist
-                 '(latex-mode . latex))
-    (add-to-list 'tree-sitter-major-mode-language-alist
-                 '(bibtex-mode . bibtex))
-    (add-to-list 'tree-sitter-major-mode-language-alist
-                 '(org-mode . org))
-    (add-to-list 'tree-sitter-major-mode-language-alist
-                 '(c-mode . c))
-    (add-to-list 'tree-sitter-major-mode-language-alist
-                 '(cpp-mode . cpp))
-    (add-to-list 'tree-sitter-major-mode-language-alist
-                 '(python-mode . python))
-    (add-to-list 'tree-sitter-major-mode-language-alist
-                 '(typescript-mode . typescript))
-    (defun nf/treesit-install-all-languages ()
-      "Install all languages specified by `treesit-language-source-alist'."
-      (interactive)
-      (let ((languages (mapcar 'car treesit-language-source-alist)))
-        (dolist (lang languages)
-          (treesit-install-language-grammar lang)
-          (message "`%s' parser was installed." lang)
+(setq treesit-language-source-alist
+      '((latex . ("https://github.com/latex-lsp/tree-sitter-latex"))))
 
-          (sit-for 0.75))))))
-
-(when (fboundp 'module-load)
-  (use-package tree-sitter-langs
-    :after tree-sitter))
+(defun nf/treesit-install-all-languages ()
+  "Install all languages specified by `treesit-language-source-alist'."
+  (interactive)
+  (dolist (lang (mapcar #'car treesit-language-source-alist))
+    (treesit-install-language-grammar lang)
+    (message "`%s' parser was installed." lang)
+    (sit-for 0.75)))
 
 (when (not (version< emacs-version "26.1"))
   (use-package treemacs
@@ -1758,15 +1700,6 @@ Skip it in batch Emacs, in a daemon's hidden frame, or when files are open."
 ;;      :keymaps 'lsp-mode-map
 ;;      :prefix lsp-keymap-prefix
 ;;      "d" '(dap-hydra t :wk "debugger"))))
-
-(use-package typescript-mode
-  :mode "\\.ts\\'"
-  :hook (typescript-mode . lsp-deferred)
-  :config
-  (setq typescript-indent-level 2))
-
-(use-package rustic
-  :defer t)
 
 (add-hook 'c-mode-hook 'lsp)
 (add-hook 'c++-mode-hook 'lsp)
@@ -1894,13 +1827,6 @@ Skip it in batch Emacs, in a daemon's hidden frame, or when files are open."
     (citar-bibliography
      '("~/Documents/My-Library/references.bib"))))
 
-(use-package typst-mode
-  :mode "\\.typ\\'"
-  :straight
-  (:type git
-         :host github
-         :repo "Ziqi-Yang/typst-mode.el"))
-
 (use-package python-mode
   :ensure t
   :hook (python-mode . lsp-deferred)
@@ -1989,19 +1915,6 @@ At the prompt, or outside a cell's code, call `jupyter-repl-ret'."
   (windmove-right)
   (run-scheme scheme-program-name))
 
-(use-package haskell-mode
-  :mode "\\.hs\\'"
-  ;;:hook (haskell-mode . lsp-deferred)
-  :config
-  (setq haskell-program-name "/usr/bin/ghci")
-  (add-hook 'haskell-mode-hook 'turn-on-haskell-doc-mode)
-  ;; Choose indentation mode (the latter requires haskell-mode >= 2.5):
-  (add-hook 'haskell-mode-hook 'turn-on-haskell-indent)
-  ;; (add-hook 'haskell-mode-hook 'turn-on-haskell-indentation)
-  )
-(use-package lsp-haskell
-  :after lsp-mode)
-
 (use-package parinfer
   :disabled
   :hook ((clojure-mode . parinfer-mode)
@@ -2019,30 +1932,6 @@ At the prompt, or outside a cell's code, call `jupyter-repl-ret'."
 
 (my/leader-keys
   "tp" 'parinfer-toggle-mode)
-
-(use-package websocket
-  :defer t)
-
-(use-package typst-preview
-  :commands (typst-preview-mode typst-preview-start)
-  :init
-  ;; start preview automatically when typst-preview-mode is activated
-  (setq typst-preview-autostart t)
-  ;; open browser automatically when typst-preview-start is run
-  (setq typst-preview-open-browser-automatically t)
-
-  :custom
-  ;; this is the default option; other options are `eaf-browser' or `xwidget'.
-  (typst-preview-browser "default")
-  ;; invert colors depending on system theme
-  (typst-preview-invert-colors "auto")
-  ;; path to tinymist binary (relative or absolute)
-  (typst-preview-executable "tinymist")
-  ;; enable partial rendering
-  (typst-preview-partial-rendering t)
-
-  :config
-  (define-key typst-preview-mode-map (kbd "C-c C-j") 'typst-preview-send-position))
 
 (use-package corfu
   :after orderless
@@ -2193,22 +2082,6 @@ At the prompt, or outside a cell's code, call `jupyter-repl-ret'."
 (use-package rainbow-delimiters
   :hook (prog-mode . rainbow-delimiters-mode))
 
-(use-package fzf
-  :defer t
-  :bind
-  ;; Don't forget to set keybinds!
-  :config
-  (setq fzf/args "-x --color bw --print-query --margin=1,0 --no-hscroll"
-        fzf/executable "fzf"
-        fzf/git-grep-args "-i --line-number %s"
-        ;; command used for `fzf-grep-*` functions
-        ;; example usage for ripgrep:
-        ;; fzf/grep-command "rg --no-heading -nH"
-        fzf/grep-command "grep -nrH"
-        ;; If nil, the fzf buffer will appear at the top of the window
-        fzf/position-bottom t
-        fzf/window-height 15))
-
 (use-package gptel
   :defer t
   :straight
@@ -2252,15 +2125,6 @@ At the prompt, or outside a cell's code, call `jupyter-repl-ret'."
                      (shell-quote-argument file)
                      (shell-quote-argument prompt)))))
 
-(use-package term
-  :commands term
-  :config
-  (setq explicit-shell-file-name "zsh")
-  (setq term-prompt-regexp "^[^#$%>\n]*[#$%>] *"))
-
-(use-package eterm-256color
-  :hook (term-mode . eterm-256color-mode))
-
 (when (eq system-type 'windows-nt)
   (setq explicit-shell-file-name "powershell.exe")
   (setq explicit-powershell.exe-args '()))
@@ -2284,18 +2148,13 @@ At the prompt, or outside a cell's code, call `jupyter-repl-ret'."
         eshell-hist-ignoredups t
         eshell-scroll-to-bottom-on-input t))
 
-(use-package eshell-git-prompt
-  :after eshell)
-
 (use-package eshell
   :hook (eshell-first-time-mode . my/configure-eshell)
   :config
 
   (with-eval-after-load 'esh-opt
     (setq eshell-destroy-buffer-when-process-dies t)
-    (setq eshell-visual-commands '("htop" "zsh" "vim")))
-
-  (eshell-git-prompt-use-theme 'powerline))
+    (setq eshell-visual-commands '("htop" "zsh" "vim"))))
 
 (use-package vterm
   :commands vterm
@@ -2438,9 +2297,6 @@ The file name is passed as a shell-quoted argument."
 (use-package markdown-preview-eww
   :commands markdown-preview-eww)
 
-(use-package sqlite3
-  :defer t)
-
 (defvar my/mu4e-path "/opt/homebrew/share/emacs/site-lisp/mu/mu4e/")
 
 (when (file-exists-p (concat my/mu4e-path "mu4e.el"))
@@ -2576,19 +2432,7 @@ The file name is passed as a shell-quoted argument."
            . LaTeX-mode)))
   (atomic-chrome-start-server))
 
-(use-package try
-  :defer t)
-
 (use-package zoxide
-  :defer t)
-
-(use-package lorem-ipsum
-  :defer t)
-
-(use-package chess
-  :defer t)
-
-(use-package gnuplot
   :defer t)
 
 (use-package pdf-tools
