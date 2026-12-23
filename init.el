@@ -184,6 +184,25 @@ handle both entry points, including files saved by older configurations."
                                (plist-get tabs :tabs))))
       (user-error "Invalid saved workflow tabs")))
 
+  (defun my/session-tab-state (tab)
+    "Capture TAB with the current names of its live buffers."
+    (let ((config (alist-get 'wc tab))
+          (point-marker (alist-get 'wc-point tab)))
+      (cond
+       ((eq (car tab) 'current-tab)
+        (window-state-get (frame-root-window) t))
+       ((and (window-configuration-p config)
+             (eq (window-configuration-frame config) (selected-frame)))
+        (save-excursion
+          (save-window-excursion
+            (set-window-configuration config nil t)
+            (when (and (markerp point-marker)
+                       (eq (marker-buffer point-marker) (window-buffer)))
+              (set-window-point (selected-window) point-marker))
+            (window-state-get (frame-root-window) t))))
+       ;; Cloned or deserialized tabs can have only a portable window state.
+       (t (alist-get 'ws tab)))))
+
   (defun my-save-session (name)
     "Save the current workflow's desktop and tab window layouts under NAME."
     (interactive
@@ -210,35 +229,30 @@ handle both entry points, including files saved by older configurations."
                  (not (yes-or-no-p
                        (format "Overwrite workflow %s with the current one? " name))))
         (user-error "Workflow %s was not saved" name))
-      (make-directory dir t)
-      ;; Retain the lock while this workflow is loaded.  Preserve the modtime
-      ;; of the loaded desktop so concurrent edits cause a conflict, not data loss.
-      (unless (equal dir desktop-dirname)
-        (setq desktop-file-modtime (file-attribute-modification-time
-                                    (file-attributes desktop-file))))
-      (when (and (not owner) (desktop-owner dir))
-        (desktop-release-lock dir))
-      (desktop-save dir)
-      (when (and previous-dir (not (equal previous-dir dir))
-                 (equal (desktop-owner previous-dir) (emacs-pid)))
-        (desktop-release-lock previous-dir))
-      (with-temp-file tab-file
-        (let ((print-length nil)
-              (print-level nil))
-          (prin1
-           (list :version 2 :selected selected
-                 :tabs
-                 (mapcar
-                  (lambda (tab)
-                    ;; Save only explicit names; others follow the buffer.
-                    (list :name (and (alist-get 'explicit-name tab)
-                                     (alist-get 'name tab))
-                          :state (if (eq (car tab) 'current-tab)
-                                     (window-state-get (frame-root-window) t)
-                                   (alist-get 'ws tab))))
-                  tabs))
-           (current-buffer))))
-      (my/remember-session name)))
+      (let ((snapshot
+             (mapcar (lambda (tab)
+                       (list :name (and (alist-get 'explicit-name tab)
+                                        (alist-get 'name tab))
+                             :state (my/session-tab-state tab)))
+                     tabs)))
+        (make-directory dir t)
+        ;; Retain the lock while this workflow is loaded.  Preserve the modtime
+        ;; of the loaded desktop so concurrent edits cause a conflict, not data loss.
+        (unless (equal dir desktop-dirname)
+          (setq desktop-file-modtime (file-attribute-modification-time
+                                      (file-attributes desktop-file))))
+        (when (and (not owner) (desktop-owner dir))
+          (desktop-release-lock dir))
+        (desktop-save dir)
+        (when (and previous-dir (not (equal previous-dir dir))
+                   (equal (desktop-owner previous-dir) (emacs-pid)))
+          (desktop-release-lock previous-dir))
+        (with-temp-file tab-file
+          (let ((print-length nil)
+                (print-level nil))
+            (prin1 (list :version 2 :selected selected :tabs snapshot)
+                   (current-buffer))))
+        (my/remember-session name))))
 
   (defun my/read-session (prompt &optional exclude)
     "Read the name of a saved workflow with PROMPT, omitting EXCLUDE."
@@ -1561,6 +1575,10 @@ Skip it in batch Emacs, in a daemon's hidden frame, or when files are open."
   (olivetti-body-width 85))
 
 (custom-set-faces
+ ;; custom-set-faces was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
  '(olivetti-fringe ((t :background "#242424"))))
 
 ;; (custom-set-faces
@@ -2732,3 +2750,26 @@ is on a zotero link so `org-open-at-point' stops there."
   "zi" '(org-zotxt-insert-reference-link :which-key "(i)nsert zotero entry")
   "zo" '(org-zotxt-open-attachment :which-key "(o)pen zotero entry")
   "zr" '(zotero-export-bibtex-at-point :which-key "get bibtex (r)eference to clipboard"))
+(custom-set-variables
+ ;; custom-set-variables was added by Custom.
+ ;; If you edit it by hand, you could mess it up, so be careful.
+ ;; Your init file should contain only one such instance.
+ ;; If there is more than one, they won't work right.
+ '(org-agenda-files
+   '("~/Documents/Org-Files/20260520164631-weight_control.org"
+     "/Users/typesarespaces/Documents/Org-Files/20260423173343-main_agenda.org"
+     "/Users/typesarespaces/Documents/Org-Files/20260423174506-current_work.org"
+     "/Users/typesarespaces/Documents/Org-Files/20231115200616-qm_seminar.org"
+     "/Users/typesarespaces/Documents/Org-Files/20260423174626-algebraic_combinatorics_seminar.org"
+     "/Users/typesarespaces/Documents/Org-Files/20260428165951-saturated_quadratic_module.org"
+     "/Users/typesarespaces/Documents/Org-Files/20260428165645-monogenic_quadratic_module_certificates.org"
+     "/Users/typesarespaces/Documents/Org-Files/20260511204944-general_case_univariate_quadratic_modules.org"
+     "/Users/typesarespaces/Documents/Org-Files/20260626124850-pavithra_prabhakar_postdoc_discussion.org"
+     "/Users/typesarespaces/Documents/Org-Files/20260819135302-postdoc_tasks.org"
+     "/Users/typesarespaces/Documents/Org-Files/20261208123210-rajesh_mentorship.org"
+     "/Users/typesarespaces/Documents/Org-Files/20261116084413-postdoc_paper_reviews.org"
+     "/Users/typesarespaces/Documents/Org-Files/20260721081408-quantum_research.org"
+     "/Users/typesarespaces/Documents/Org-Files/20260930165052-uwaterloo_seminar.org"
+     "/Users/typesarespaces/Documents/Org-Files/20261008091120-quantumspeedup_project.org"
+     "/Users/typesarespaces/Documents/Org-Files/20261023184453-learning_automata_switch_linear_systems.org"
+     "/Users/typesarespaces/Documents/Org-Files/20260724112641-todolater.org")))

@@ -122,6 +122,21 @@
    (should (alist-get 'explicit-name (tab-bar--current-tab)))
    (should (equal (alist-get 'name (tab-bar--current-tab)) "named"))))
 
+(ert-deftest my/workflow-inactive-tab-rename ()
+  (my/with-workflow-test
+   (let ((one (my/workflow-test-file "one.txt"))
+         (two (my/workflow-test-file "two.txt")))
+     (switch-to-buffer one)
+     (tab-bar-new-tab)
+     (switch-to-buffer two)
+     (with-current-buffer one (rename-buffer "renamed-one"))
+     (my-save-session "rename")
+     (should (eq (window-buffer) two))
+     (should (= (tab-bar--current-tab-index) 1))
+     (let ((noninteractive nil)) (my-load-session "rename"))
+     (tab-bar-select-tab 1)
+     (should (equal (buffer-file-name (window-buffer)) (expand-file-name "one.txt" test-dir))))))
+
 (ert-deftest my/workflow-save-as-transfers-lock ()
   (my/with-workflow-test
    (switch-to-buffer (my/workflow-test-file "one.txt"))

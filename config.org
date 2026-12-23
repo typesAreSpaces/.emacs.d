@@ -206,6 +206,25 @@ You can also use =M-x auto-package-update-now= to update right now!
                                  (plist-get tabs :tabs))))
         (user-error "Invalid saved workflow tabs")))
 
+    (defun my/session-tab-state (tab)
+      "Capture TAB with the current names of its live buffers."
+      (let ((config (alist-get 'wc tab))
+            (point-marker (alist-get 'wc-point tab)))
+        (cond
+         ((eq (car tab) 'current-tab)
+          (window-state-get (frame-root-window) t))
+         ((and (window-configuration-p config)
+               (eq (window-configuration-frame config) (selected-frame)))
+          (save-excursion
+            (save-window-excursion
+              (set-window-configuration config nil t)
+              (when (and (markerp point-marker)
+                         (eq (marker-buffer point-marker) (window-buffer)))
+                (set-window-point (selected-window) point-marker))
+              (window-state-get (frame-root-window) t))))
+         ;; Cloned or deserialized tabs can have only a portable window state.
+         (t (alist-get 'ws tab)))))
+
     (defun my-save-session (name)
       "Save the current workflow's desktop and tab window layouts under NAME."
       (interactive
@@ -232,35 +251,30 @@ You can also use =M-x auto-package-update-now= to update right now!
                    (not (yes-or-no-p
                          (format "Overwrite workflow %s with the current one? " name))))
           (user-error "Workflow %s was not saved" name))
-        (make-directory dir t)
-        ;; Retain the lock while this workflow is loaded.  Preserve the modtime
-        ;; of the loaded desktop so concurrent edits cause a conflict, not data loss.
-        (unless (equal dir desktop-dirname)
-          (setq desktop-file-modtime (file-attribute-modification-time
-                                      (file-attributes desktop-file))))
-        (when (and (not owner) (desktop-owner dir))
-          (desktop-release-lock dir))
-        (desktop-save dir)
-        (when (and previous-dir (not (equal previous-dir dir))
-                   (equal (desktop-owner previous-dir) (emacs-pid)))
-          (desktop-release-lock previous-dir))
-        (with-temp-file tab-file
-          (let ((print-length nil)
-                (print-level nil))
-            (prin1
-             (list :version 2 :selected selected
-                   :tabs
-                   (mapcar
-                    (lambda (tab)
-                      ;; Save only explicit names; others follow the buffer.
-                      (list :name (and (alist-get 'explicit-name tab)
-                                       (alist-get 'name tab))
-                            :state (if (eq (car tab) 'current-tab)
-                                       (window-state-get (frame-root-window) t)
-                                     (alist-get 'ws tab))))
-                    tabs))
-             (current-buffer))))
-        (my/remember-session name)))
+        (let ((snapshot
+               (mapcar (lambda (tab)
+                         (list :name (and (alist-get 'explicit-name tab)
+                                          (alist-get 'name tab))
+                               :state (my/session-tab-state tab)))
+                       tabs)))
+          (make-directory dir t)
+          ;; Retain the lock while this workflow is loaded.  Preserve the modtime
+          ;; of the loaded desktop so concurrent edits cause a conflict, not data loss.
+          (unless (equal dir desktop-dirname)
+            (setq desktop-file-modtime (file-attribute-modification-time
+                                        (file-attributes desktop-file))))
+          (when (and (not owner) (desktop-owner dir))
+            (desktop-release-lock dir))
+          (desktop-save dir)
+          (when (and previous-dir (not (equal previous-dir dir))
+                     (equal (desktop-owner previous-dir) (emacs-pid)))
+            (desktop-release-lock previous-dir))
+          (with-temp-file tab-file
+            (let ((print-length nil)
+                  (print-level nil))
+              (prin1 (list :version 2 :selected selected :tabs snapshot)
+                     (current-buffer))))
+          (my/remember-session name))))
 
     (defun my/read-session (prompt &optional exclude)
       "Read the name of a saved workflow with PROMPT, omitting EXCLUDE."
