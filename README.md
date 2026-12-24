@@ -46,9 +46,10 @@ Automatic saving remains opt-in through `my/session-autosave`.
 Use save (`SPC j s`) to give it a name, or load an existing workflow. Explicitly
 creating a new session (`SPC j n`) still creates a saved workflow.
 
-Workflow loading restores all saved buffers before applying tabs and window
-layouts. Large workflows may take longer to open, since file modes initialize
-before loading finishes. Active workflows keep their desktop lock; abandoned
+Workflows save buffers displayed in any window of the frame’s tabs, including
+split windows and inactive tabs. Background files opened by Org Agenda are
+excluded unless a tab displays them. Loading uses the same rule for older
+workflows with saved tab layouts. Active workflows keep their desktop lock; abandoned
 locks from exited Emacs processes are ignored. A desktop modified by another
 process is checked before overwriting it.
 

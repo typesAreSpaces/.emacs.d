@@ -22,13 +22,6 @@
                      (eq (cadr form) 'desktop))))
     (eval (cons 'progn (cdddr form)) t)))
 
-(let ((load-path (cons (car (file-expand-wildcards
-                           (expand-file-name "elpa/perspective-*" my/workflow-test-root)))
-                       load-path)))
-  (require 'perspective))
-
-(setq persp-mode-prefix-key (kbd "M-p"))
-
 (defvar test-dir)
 
 (defmacro my/with-workflow-test (&rest body)
@@ -77,11 +70,12 @@
    (should (equal (my/current-session) "new-workflow"))
    (should (file-exists-p (expand-file-name ".zotero-projects.json" workflow-dir)))))
 
-(ert-deftest my/workflow-roundtrip-all-buffers-and-layouts ()
+(ert-deftest my/workflow-roundtrip-tab-buffers-and-layouts ()
   (my/with-workflow-test
    (let ((one (my/workflow-test-file "one.txt"))
          (two (my/workflow-test-file "two.txt"))
          (hidden (my/workflow-test-file "hidden.txt")))
+     (switch-to-buffer hidden)
      (switch-to-buffer one)
      (goto-char 15)
      (split-window-right)
@@ -92,9 +86,14 @@
      (tab-bar-rename-tab "second")
      (my-save-session "roundtrip")
      (should (equal (desktop-owner) (emacs-pid)))
+     (with-temp-buffer
+       (insert-file-contents (desktop-full-file-name))
+       (should-not (search-forward "hidden.txt" nil t)))
+     ;; Simulate an older desktop written with all background files included.
+     (desktop-save desktop-dirname)
      (let ((noninteractive nil)) (my-load-session "roundtrip"))
      (should-not (buffer-live-p hidden))
-     (should (get-file-buffer (expand-file-name "hidden.txt" test-dir)))
+     (should-not (get-file-buffer (expand-file-name "hidden.txt" test-dir)))
      (should-not desktop-buffer-args-list)
      (should (equal (mapcar (lambda (tab) (alist-get 'name tab)) (tab-bar-tabs))
                     '("split" "second")))
@@ -181,7 +180,7 @@
    (switch-to-buffer (my/workflow-test-file "one.txt"))
    (my-save-session "one")
    (cl-letf (((symbol-function 'my/read-session-desktop)
-              (lambda (dir) (setq desktop-dirname dir) (error "Broken desktop"))))
+              (lambda (dir _tabs) (setq desktop-dirname dir) (error "Broken desktop"))))
      (should-error (my-load-session "one")))
    (should-not (my/current-session))
    (should-not (desktop-owner (expand-file-name "one" workflow-dir)))))
@@ -198,22 +197,7 @@
      (should (equal before (with-temp-buffer
                             (insert-file-contents tabs-file) (buffer-string)))))))
 
-(ert-deftest my/workflow-perspective-last-buffer ()
-  (my/with-workflow-test
-   (unwind-protect
-       (progn
-         (persp-mode 1)
-         (persp-switch "workflow-test")
-         (let ((one (my/workflow-test-file "perspective.txt")))
-           (switch-to-buffer one)
-           (setf (persp-current-buffers) (list one))
-           (my-save-session "one")
-           (let ((noninteractive nil)) (my-load-session "one"))
-           (should-not (buffer-live-p one))
-           (should (get-file-buffer (expand-file-name "perspective.txt" test-dir)))))
-     (persp-mode -1))))
-
-(ert-deftest my/workflow-pending-buffers-survive-save ()
+(ert-deftest my/workflow-pending-background-buffers-excluded-on-save ()
   (my/with-workflow-test
    (switch-to-buffer (my/workflow-test-file "pending.txt"))
    (my-save-session "one")
@@ -225,7 +209,7 @@
    (my-save-session "one")
    (should-not desktop-buffer-args-list)
    (let ((noninteractive nil)) (my-load-session "one"))
-   (should (get-file-buffer (expand-file-name "pending.txt" test-dir)))))
+   (should-not (get-file-buffer (expand-file-name "pending.txt" test-dir)))))
 
 (ert-deftest my/workflow-tab-error-detaches ()
   (my/with-workflow-test

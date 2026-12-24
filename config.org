@@ -180,12 +180,25 @@ You can also use =M-x auto-package-update-now= to update right now!
                        (desktop--emacs-pid-running-p owner)))
           owner)))
 
-    (defun my/read-session-desktop (dir)
-      "Restore every buffer in DIR before restoring its tab layouts.
-  Desktop files decide eager versus lazy loading when they are saved, so
-  handle both entry points, including files saved by older configurations."
-      (let ((create (symbol-function 'desktop-create-buffer)))
-        (cl-letf (((symbol-function 'desktop-append-buffer-args) create))
+    (defun my/session-layout-buffers (layouts)
+      "Return the buffer names displayed in the saved tab LAYOUTS."
+      (delete-dups
+       (mapcan (lambda (tab) (window-state-buffers (plist-get tab :state)))
+               layouts)))
+
+    (defun my/read-session-desktop (dir tabs)
+      "Restore the buffers displayed in TABS before applying their layouts.
+  A desktop without tab metadata retains its original restore behavior."
+      (let* ((names (if (eq (car tabs) :version)
+                        (my/session-layout-buffers (plist-get tabs :tabs))
+                      tabs))
+             (create (symbol-function 'desktop-create-buffer))
+             (restore (lambda (version file name &rest args)
+                        (when (or (null tabs) (member name names))
+                          (apply create version file name args)))))
+        ;; Desktop files can contain both eager and lazy buffer entries.
+        (cl-letf (((symbol-function 'desktop-create-buffer) restore)
+                  ((symbol-function 'desktop-append-buffer-args) restore))
           (desktop-read dir))))
 
     (defun my/validate-session-tabs (tabs)
@@ -264,7 +277,14 @@ You can also use =M-x auto-package-update-now= to update right now!
                                         (file-attributes desktop-file))))
           (when (and (not owner) (desktop-owner dir))
             (desktop-release-lock dir))
-          (desktop-save dir)
+          (let* ((names (my/session-layout-buffers snapshot))
+                 (previous-filter desktop-buffers-not-to-save-function)
+                 (desktop-buffers-not-to-save-function
+                  (lambda (file buffer-name mode rest)
+                    (and (member buffer-name names)
+                         (or (null previous-filter)
+                             (funcall previous-filter file buffer-name mode rest))))))
+            (desktop-save dir))
           (when (and previous-dir (not (equal previous-dir dir))
                      (equal (desktop-owner previous-dir) (emacs-pid)))
             (desktop-release-lock previous-dir))
@@ -353,7 +373,7 @@ You can also use =M-x auto-package-update-now= to update right now!
         (condition-case err
             (progn
               (let ((desktop-load-locked-desktop 'check-pid))
-                (unless (my/read-session-desktop dir)
+                (unless (my/read-session-desktop dir tabs)
                   (user-error "Workflow %s could not be loaded" name)))
               (if (eq (car tabs) :version)
                   (progn
