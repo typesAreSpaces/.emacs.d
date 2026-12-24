@@ -2,7 +2,7 @@
 ;; --------------------------------------------------------------------------
 ;; Desktop File for Emacs
 ;; --------------------------------------------------------------------------
-;; Created Mon Dec 21 20:17:03 2026
+;; Created Thu Dec 24 10:36:31 2026
 ;; Desktop file format version 208
 ;; Emacs version 31.1
 
@@ -13,187 +13,43 @@
 (setq tags-table-list nil)
 (setq search-ring nil)
 (setq regexp-search-ring '(#("from" 0 4 (isearch-case-fold-search t)) #("org-zotxt" 0 9 (isearch-case-fold-search nil)) #("zotero" 0 6 (isearch-case-fold-search t)) #("new-rightmost" 0 13 (isearch-case-fold-search t)) #("right" 0 5 (isearch-case-fold-search t)) #("tabbar" 0 6 (isearch-case-fold-search t)) #("Be" 0 2 (isearch-case-fold-search nil)) #("postdoc" 0 7 (isearch-case-fold-search t)) #("todo" 0 4 (isearch-case-fold-search nil))))
-(setq register-alist '((48 . #("* TODO Read [[file:~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3_plf/main_chatgpt_6_3_plf.tex][paper]] and understand completion\n" 0 1 (yank-handler (evil-yank-line-handler nil t) face org-level-1 keymap (keymap) composition (0 1 [9673]) fontified t) 1 2 (yank-handler (evil-yank-line-handler nil t) face org-level-1 keymap (keymap) fontified t) 2 6 (yank-handler (evil-yank-line-handler nil t) face (org-todo org-level-1) fontified t) 6 12 (yank-handler (evil-yank-line-handler nil t) face org-level-1 fontified t) 12 165 (yank-handler (evil-yank-line-handler nil t) font-lock-multiline t keymap (keymap (follow-link . mouse-face) (mouse-3 . org-find-file-at-mouse) (mouse-2 . org-open-at-mouse)) mouse-face highlight invisible org-link face (org-link org-level-1) htmlize-link (:uri "file:~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3_plf/main_chatgpt_6_3_plf.tex") help-echo "LINK: file:~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3_plf/main_chatgpt_6_3_plf.tex" fontified t) 165 166 (yank-handler (evil-yank-line-handler nil t) font-lock-multiline t keymap (keymap (follow-link . mouse-face) (mouse-3 . org-find-file-at-mouse) (mouse-2 . org-open-at-mouse)) mouse-face highlight invisible org-link face (org-link org-level-1) rear-nonsticky (mouse-face highlight keymap invisible intangible help-echo org-linked-text htmlize-link) htmlize-link (:uri "file:~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3_plf/main_chatgpt_6_3_plf.tex") help-echo "LINK: file:~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3_plf/main_chatgpt_6_3_plf.tex" fontified t) 166 170 (yank-handler (evil-yank-line-handler nil t) font-lock-multiline t keymap (keymap (follow-link . mouse-face) (mouse-3 . org-find-file-at-mouse) (mouse-2 . org-open-at-mouse)) mouse-face highlight face (org-link org-level-1) htmlize-link (:uri "file:~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3_plf/main_chatgpt_6_3_plf.tex") help-echo "LINK: file:~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3_plf/main_chatgpt_6_3_plf.tex" fontified t) 170 171 (yank-handler (evil-yank-line-handler nil t) font-lock-multiline t keymap (keymap (follow-link . mouse-face) (mouse-3 . org-find-file-at-mouse) (mouse-2 . org-open-at-mouse)) mouse-face highlight face (org-link org-level-1) rear-nonsticky (mouse-face highlight keymap invisible intangible help-echo org-linked-text htmlize-link) htmlize-link (:uri "file:~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3_plf/main_chatgpt_6_3_plf.tex") help-echo "LINK: file:~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3_plf/main_chatgpt_6_3_plf.tex" fontified t) 171 172 (yank-handler (evil-yank-line-handler nil t) font-lock-multiline t keymap (keymap (follow-link . mouse-face) (mouse-3 . org-find-file-at-mouse) (mouse-2 . org-open-at-mouse)) mouse-face highlight invisible org-link face (org-link org-level-1) htmlize-link (:uri "file:~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3_plf/main_chatgpt_6_3_plf.tex") help-echo "LINK: file:~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3_plf/main_chatgpt_6_3_plf.tex" fontified t) 172 173 (yank-handler (evil-yank-line-handler nil t) font-lock-multiline t keymap (keymap (follow-link . mouse-face) (mouse-3 . org-find-file-at-mouse) (mouse-2 . org-open-at-mouse)) mouse-face highlight invisible org-link face (org-link org-level-1) htmlize-link (:uri "file:~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3_plf/main_chatgpt_6_3_plf.tex") help-echo "LINK: file:~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3_plf/main_chatgpt_6_3_plf.tex" rear-nonsticky (mouse-face highlight keymap invisible intangible help-echo org-linked-text htmlize-link) fontified t) 173 199 (yank-handler (evil-yank-line-handler nil t) face org-level-1 fontified t) 199 200 (yank-handler (evil-yank-line-handler nil t) fontified t)))))
+(setq register-alist '((48 . #("** TODO Roughly speaking, layout a set of benchmarks (maybe remove PAC learning)\n" 0 1 (yank-handler (evil-yank-line-handler nil t) keymap (keymap) face org-hide fontified t) 1 2 (yank-handler (evil-yank-line-handler nil t) face org-level-2 keymap (keymap) composition (2 1 [9675]) fontified t) 2 3 (yank-handler (evil-yank-line-handler nil t) face org-level-2 keymap (keymap) fontified t) 3 7 (yank-handler (evil-yank-line-handler nil t) face (org-todo org-level-2) fontified t) 7 80 (yank-handler (evil-yank-line-handler nil t) face org-level-2 fontified t) 80 81 (yank-handler (evil-yank-line-handler nil t) fontified t)))))
 (setq file-name-history '("~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3_plf/appendix.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3_plf/canonical_completion.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3/characteristic_function.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3/main_chatgpt_6_3.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3_iterative/main_chatgpt_6_3_iterative.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3/main_chatgpt_6_3.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3/guess_then_fix_output.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3/learning_algorithm.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3/switched_linear_systems.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3/main_chatgpt_6_3.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_chatgpt_6_3/switched_linear_systems.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026/guess_then_fix_output.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026/switched_linear_systems.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026/learning_problem.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026/guess_then_fix_output.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026/experiments_pac_black_box.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026/guess_then_fix_output.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026/characteristic_function.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026/learning_problem.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026/characteristic_function.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026-branches/characteristic.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026-branches/main_guess_then_fix_char_func.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026-branches/learning_algorithm_full.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026-branches/characteristic_function.tex" "~/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026/main.tex"))
 
 ;; Buffer section -- buffers listed in same order as in buffer list:
-(desktop-create-buffer 208
-  "/Users/typesarespaces/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026-branches/characteristic_function.tex"
-  "characteristic_function.tex"
-  'LaTeX-mode
-  '(lsp-completion-mode lsp-modeline-code-actions-mode lsp-modeline-diagnostics-mode lsp-diagnostics-mode lsp-managed-mode lsp-headerline-breadcrumb-mode eldoc-mode lsp-modeline-workspace-status-mode flymake-mode font-lock-mode visual-line-mode olivetti-mode outline-minor-mode lsp-ui-doc-mode lsp-ui-sideline-mode lsp-ui-mode lsp-mode reftex-mode display-fill-column-indicator-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  139
-  '(62 nil)
-  nil
-  nil
-  '((indent-tabs-mode) (buffer-display-time 27433 60335 882557 0) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
-  '((mark-ring nil)))
-
-(desktop-create-buffer 208
-  "/Users/typesarespaces/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026-branches/learning_algorithm_full.tex"
-  "learning_algorithm_full.tex"
-  'LaTeX-mode
-  '(lsp-completion-mode lsp-modeline-code-actions-mode lsp-modeline-diagnostics-mode lsp-diagnostics-mode lsp-managed-mode lsp-headerline-breadcrumb-mode eldoc-mode lsp-modeline-workspace-status-mode flymake-mode font-lock-mode visual-line-mode olivetti-mode outline-minor-mode lsp-ui-doc-mode lsp-ui-sideline-mode lsp-ui-mode lsp-mode reftex-mode display-fill-column-indicator-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  17484
-  '(1 nil)
-  nil
-  nil
-  '((indent-tabs-mode) (buffer-display-time 27433 60335 882493 0) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
-  '((mark-ring (1 1))))
-
-(desktop-create-buffer 208
-  "/Users/typesarespaces/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026/main.tex"
-  "main.tex"
-  'LaTeX-mode
-  '(lsp-completion-mode lsp-modeline-code-actions-mode lsp-modeline-diagnostics-mode lsp-diagnostics-mode lsp-managed-mode lsp-headerline-breadcrumb-mode eldoc-mode lsp-modeline-workspace-status-mode flymake-mode font-lock-mode visual-line-mode olivetti-mode outline-minor-mode lsp-ui-doc-mode lsp-ui-sideline-mode lsp-ui-mode lsp-mode reftex-mode display-fill-column-indicator-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  1234
-  '(1497 nil)
-  nil
-  nil
-  '((indent-tabs-mode) (buffer-display-time 27433 60335 882416 0) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
-  '((mark-ring (1497))))
-
-(desktop-create-buffer 208
-  "/Users/typesarespaces/Documents/Org-Files/20231115200616-qm_seminar.org"
-  "20231115200616-qm_seminar.org"
-  'org-mode
-  '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  43379
-  '(nil nil)
-  nil
-  nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27433 60335 881167 0) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
-  '((mark-ring nil)))
-
-(desktop-create-buffer 208
-  "/Users/typesarespaces/Documents/Org-Files/20260423174626-algebraic_combinatorics_seminar.org"
-  "20260423174626-algebraic_combinatorics_seminar.org"
-  'org-mode
-  '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  1
-  '(nil nil)
-  nil
-  nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27433 60335 881123 0) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
-  '((mark-ring nil)))
-
-(desktop-create-buffer 208
-  "/Users/typesarespaces/Documents/Org-Files/20260428165951-saturated_quadratic_module.org"
-  "20260428165951-saturated_quadratic_module.org"
-  'org-mode
-  '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  1
-  '(nil nil)
-  nil
-  nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27433 60335 881083 0) (buffer-file-coding-system . undecided-unix) (truncate-lines))
-  '((mark-ring nil)))
-
-(desktop-create-buffer 208
-  "/Users/typesarespaces/Documents/Org-Files/20260428165645-monogenic_quadratic_module_certificates.org"
-  "20260428165645-monogenic_quadratic_module_certificates.org"
-  'org-mode
-  '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  1
-  '(nil nil)
-  nil
-  nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27433 60335 881047 0) (buffer-file-coding-system . undecided-unix) (truncate-lines))
-  '((mark-ring nil)))
-
-(desktop-create-buffer 208
-  "/Users/typesarespaces/Documents/Org-Files/20260511204944-general_case_univariate_quadratic_modules.org"
-  "20260511204944-general_case_univariate_quadratic_modules.org"
-  'org-mode
-  '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  241
-  '(nil nil)
-  nil
-  nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27433 60335 881008 0) (buffer-file-coding-system . undecided-unix) (truncate-lines))
-  '((mark-ring nil)))
-
-(desktop-create-buffer 208
-  "/Users/typesarespaces/Documents/Org-Files/20260626124850-pavithra_prabhakar_postdoc_discussion.org"
-  "20260626124850-pavithra_prabhakar_postdoc_discussion.org"
-  'org-mode
-  '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  1
-  '(nil nil)
-  nil
-  nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27433 60335 880973 0) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
-  '((mark-ring nil)))
-
 (desktop-create-buffer 208
   "/Users/typesarespaces/Documents/Org-Files/20260819135302-postdoc_tasks.org"
   "20260819135302-postdoc_tasks.org"
   'org-mode
   '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  5549
-  '(nil nil)
+  9349
+  '(9363 nil)
   nil
   nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27433 60335 880936 0) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
+  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27437 22554 142170 0) (buffer-file-coding-system . utf-8-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring (5549 5549 5549))))
+
+(desktop-create-buffer 208
+  "/Users/typesarespaces/Documents/Projects/writing/PostdocPrabhakar/LearningAutomataSLS/writing/Learning-Switched-Systems-2026_pooling_simpler/main.tex"
+  "main.tex"
+  'LaTeX-mode
+  '(lsp-managed-mode eldoc-mode lsp-diagnostics-mode flymake-mode lsp-modeline-workspace-status-mode lsp-modeline-diagnostics-mode lsp-modeline-code-actions-mode lsp-completion-mode font-lock-mode visual-line-mode olivetti-mode outline-minor-mode lsp-headerline-breadcrumb-mode lsp-ui-doc-mode lsp-ui-sideline-mode lsp-ui-mode lsp-mode reftex-mode display-fill-column-indicator-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
+  232
+  '(232 nil)
+  nil
+  nil
+  '((indent-tabs-mode) (buffer-display-time 27437 22543 913515 0) (buffer-file-coding-system . undecided-unix) (truncate-lines) (TeX-master . "/Users/typesarespaces/Documents/GithubProjects/phd-thesis/Documents/Seminars/BeihangUniversity-Fall2021/Reports/2023/monogenic_certificates_compact_case/main.tex"))
   '((mark-ring nil)))
 
 (desktop-create-buffer 208
-  "/Users/typesarespaces/Documents/Org-Files/20261208123210-rajesh_mentorship.org"
-  "20261208123210-rajesh_mentorship.org"
+  "/Users/typesarespaces/Documents/Org-Files/20260423174506-current_work.org"
+  "20260423174506-current_work.org"
   'org-mode
   '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  1
-  '(nil nil)
+  3917
+  '(3414 nil)
   nil
   nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27433 60335 880898 0) (buffer-file-coding-system . undecided-unix) (truncate-lines))
-  '((mark-ring nil)))
-
-(desktop-create-buffer 208
-  "/Users/typesarespaces/Documents/Org-Files/20261116084413-postdoc_paper_reviews.org"
-  "20261116084413-postdoc_paper_reviews.org"
-  'org-mode
-  '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  1
-  '(nil nil)
-  nil
-  nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27433 60335 880855 0) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
-  '((mark-ring nil)))
-
-(desktop-create-buffer 208
-  "/Users/typesarespaces/Documents/Org-Files/20260721081408-quantum_research.org"
-  "20260721081408-quantum_research.org"
-  'org-mode
-  '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  1
-  '(nil nil)
-  nil
-  nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27433 60335 880817 0) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
-  '((mark-ring nil)))
-
-(desktop-create-buffer 208
-  "/Users/typesarespaces/Documents/Org-Files/20261008091120-quantumspeedup_project.org"
-  "20261008091120-quantumspeedup_project.org"
-  'org-mode
-  '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  682
-  '(nil nil)
-  nil
-  nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27433 60335 880226 0) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
-  '((mark-ring nil)))
-
-(desktop-create-buffer 208
-  "/Users/typesarespaces/Documents/Org-Files/20261023184453-learning_automata_switch_linear_systems.org"
-  "20261023184453-learning_automata_switch_linear_systems.org"
-  'org-mode
-  '(font-lock-mode buffer-face-mode org-indent-mode org-bullets-mode visual-line-mode olivetti-mode org-zotxt-mode display-line-numbers-mode ligature-mode better-jumper-local-mode evil-local-mode evil-collection-unimpaired-mode evil-matchit-mode anzu-mode yas-minor-mode corfu-mode auto-revert-mode)
-  1
-  '(nil nil)
-  nil
-  nil
-  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27433 60335 880176 0) (buffer-file-coding-system . utf-8-unix) (truncate-lines))
-  '((mark-ring nil)))
+  '((tab-width . 8) (indent-tabs-mode) (buffer-display-time 27437 22543 913362 0) (buffer-file-coding-system . undecided-unix) (overwrite-mode) (truncate-lines))
+  '((mark-ring (3699 3699 4459 1))))
 
